@@ -1,5 +1,5 @@
 # Complex.kt
-### Copyright © 2025 Jim Hamilton
+### Copyright © 2025-2026 Jim Hamilton
 ## A Kotlin class (and extension functions) to handle complex arithmetic.
 
 Usage: simply include Complex.kt in your project. 

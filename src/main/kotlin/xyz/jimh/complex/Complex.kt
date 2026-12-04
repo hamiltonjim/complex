@@ -400,8 +400,10 @@ data class Complex(val re: Double, val im: Double = 0.0) {
      * Returns the circular tangent of the receiver
      */
     fun tan(): Complex {
-        val numerator = Complex(tan(re), tanh(im))
-        val denominator = Complex(1, -tan(re) * tanh(im))
+        if (cos().isZero) return INFINITY
+        val tanRe = tan(re)
+        val numerator = Complex(tanRe, tanh(im))
+        val denominator = Complex(1, -tanRe * tanh(im))
         return numerator / denominator
     }
 
@@ -809,24 +811,19 @@ fun Double.fmt(char: Char = NUL): String {
     val positive = abs(this)
     val intPart = (positive + Complex.EPSILON).toInt()
     val fraction = positive - intPart
-
-    val sb = StringBuilder()
     val printFraction = !fraction.close(0.0)
 
-    if (negative) sb.append('-')
+    return buildString {
+        if (negative) append('-')
 
-    if (intPart != 1 || char == NUL || printFraction) {
-        sb.append(intPart)
-    }
+        if (intPart != 1 || char == NUL || printFraction)
+            append(intPart)
 
-    if (printFraction) {
-        sb.append(fraction.toString().substring(1))
-    }
-    if (char != NUL) {
-        sb.append(char)
-    }
+        if (printFraction)
+            append(fraction.toString().substring(1))
 
-    return sb.toString()
+        if (char != NUL) append(char)
+    }
 }
 
 /**

@@ -265,7 +265,7 @@ class ComplexTest {
     }
 
     @Test
-    fun `test toComplex()`() {
+    fun `test toComplex`() {
         assertAll(
             { assertEquals(Complex(10), 10.toComplex()) },
             { assertEquals(Complex.PI_C, PI.toComplex()) },

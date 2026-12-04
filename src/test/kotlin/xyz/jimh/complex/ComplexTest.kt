@@ -131,8 +131,8 @@ class ComplexTest {
     fun unaryPlus() {
         val test = Complex(1.23456, 7.89012)
         val newOne = +test
-        assertEquals(test, newOne)
-        assertTrue { test !== newOne }     // because it's a copy, not the original object
+        assertTrue { test == newOne }       // because it's a copy, the objects should be equal
+        assertFalse { test === newOne }     // because it's a copy, not the original object
     }
 
     @Test
@@ -140,6 +140,7 @@ class ComplexTest {
         val test = Complex(-1.23456, 7.89012)
         val negative = Complex(1.23456, -7.89012)
         assertEquals(negative, -test)
+        assertTrue { (test + negative).isZero }
     }
 
     @Test

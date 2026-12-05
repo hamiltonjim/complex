@@ -253,6 +253,8 @@ data class Complex(val re: Double, val im: Double = 0.0) {
      * Complex division: returns the receiver / [other]
      */
     operator fun div(other: Complex): Complex {
+        if (other.isZero && !this.isZero) return INFINITY
+
         val denominator = other.re.sqr() + other.im.sqr()
         val real = (re * other.re + im * other.im) / denominator
         val imag = (im * other.re - re * other.im) / denominator
@@ -626,7 +628,7 @@ data class Complex(val re: Double, val im: Double = 0.0) {
             else -> 31 * re.hashCode() + im.hashCode()
         }
     }
-    
+
     companion object {
         /** how close is "close enough"? */
         const val EPSILON = 1.0e-10
@@ -726,7 +728,7 @@ fun Number.j(): Complex = Complex(0.0, this)
 fun doubleJSample(): Complex {
     val aDouble = 2.5
     val complex = aDouble.j()
-    println("$aDouble.j() == $complex")
+    println("$aDouble.j() == $complex") // 2.5.j() == 2.5j
     return complex
 }
 
@@ -737,7 +739,7 @@ fun doubleJSample(): Complex {
 fun bigDecimalJSample(): Complex {
     val aNumber = BigDecimal("10.1378")
     val complex = aNumber.j()
-    println("$aNumber.j() == $complex")
+    println("$aNumber.j() == $complex") // 10.1378.j() == 10.13780000000000037j
     return complex
 }
 

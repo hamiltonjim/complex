@@ -193,6 +193,13 @@ class ComplexTest {
             { assertEquals(Complex.ONE, dividend / dividend) },
             { assertEquals(dividend, dividend / Complex.ONE) },
             { assertEquals(dividend, divJ / Complex.J) },
+            { assertEquals(Complex.INFINITY, Complex.ONE / Complex.ZERO) },
+            { assertTrue { (Complex.ONE / Complex.ZERO).isInfinite }},
+            { assertTrue { (1.0 / Complex.ZERO).isInfinite }},
+            { assertTrue { (Complex.ONE / 0.0).isInfinite }},
+            { assertTrue { (Complex.ZERO / Complex.ZERO).isNaN }},
+            { assertTrue { (Complex.ZERO / 0.0).isNaN }},
+            { assertTrue { (0.0 / Complex.ZERO).isNaN }},
         )
     }
 
@@ -440,6 +447,8 @@ class ComplexTest {
 
             { assertTrue { Complex(1, Double.POSITIVE_INFINITY).isInfinite } },
             { assertTrue { Complex(Double.POSITIVE_INFINITY, 1).isInfinite } },
+            { assertTrue { Complex(1, Double.NEGATIVE_INFINITY).isInfinite } },
+            { assertTrue { Complex(Double.NEGATIVE_INFINITY, 1).isInfinite } },
             { assertFalse { Complex(0, 1).isInfinite } },
 
             { assertFalse { Complex(0, 1).isZero } },
@@ -456,7 +465,29 @@ class ComplexTest {
             { assertFalse { Complex(0, 1).isZero } },
             { assertFalse { Complex(0, 1).isReal } },
             { assertTrue { Complex(0, 1).isImaginary } },
+
+            { assertFalse { Complex.NaN.isInfinite }},
+            { assertFalse { Complex.NaN.isZero }},
+            { assertFalse { Complex.INFINITY.isZero }},
+            { assertFalse { Complex(0, Double.POSITIVE_INFINITY).isZero }},
+            { assertFalse { Complex(0, Double.NEGATIVE_INFINITY).isZero }},
         )
+
+        for (index in -5..5) {
+            val imInfP = Complex(index, Double.POSITIVE_INFINITY)
+            val imInfN = Complex(index, Double.NEGATIVE_INFINITY)
+            val reInfP = Complex(Double.POSITIVE_INFINITY, index)
+            val reInfN = Complex(Double.NEGATIVE_INFINITY, index)
+            assertAll(
+                { assertTrue { imInfN.isInfinite } },
+                { assertTrue { imInfP.isInfinite } },
+                { assertTrue { reInfN.isInfinite } },
+                { assertTrue { reInfP.isInfinite } },
+                { assertEquals(imInfN, reInfN) },
+                { assertEquals(imInfP, reInfP) },
+                { assertEquals(imInfN, imInfP) },
+            )
+        }
     }
 
     @Test

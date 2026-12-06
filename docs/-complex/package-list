@@ -68,7 +68,7 @@ $dokka.location:xyz.jimh.complex/Complex/csch/#/PointingToDeclaration/-complex/
 $dokka.location:xyz.jimh.complex/Complex/dec/#/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/dec.html
 $dokka.location:xyz.jimh.complex/Complex/div/#kotlin.Number/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/div.html
 $dokka.location:xyz.jimh.complex/Complex/div/#xyz.jimh.complex.Complex/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/div.html
-$dokka.location:xyz.jimh.complex/Complex/equalTo/#kotlin.Any?/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/equal-to.html
+$dokka.location:xyz.jimh.complex/Complex/equalTo/#kotlin.Any?#kotlin.Double/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/equal-to.html
 $dokka.location:xyz.jimh.complex/Complex/equals/#kotlin.Any?/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/equals.html
 $dokka.location:xyz.jimh.complex/Complex/exp/#/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/exp.html
 $dokka.location:xyz.jimh.complex/Complex/hashCode/#/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/hash-code.html
@@ -89,6 +89,7 @@ $dokka.location:xyz.jimh.complex/Complex/pow/#kotlin.Number/PointingToDeclaratio
 $dokka.location:xyz.jimh.complex/Complex/pow/#xyz.jimh.complex.Complex/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/pow.html
 $dokka.location:xyz.jimh.complex/Complex/re/#/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/re.html
 $dokka.location:xyz.jimh.complex/Complex/reciprocal/#/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/reciprocal.html
+$dokka.location:xyz.jimh.complex/Complex/roots/#kotlin.Int/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/roots.html
 $dokka.location:xyz.jimh.complex/Complex/round/#kotlin.Int/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/round.html
 $dokka.location:xyz.jimh.complex/Complex/sec/#/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/sec.html
 $dokka.location:xyz.jimh.complex/Complex/sech/#/PointingToDeclaration/-complex/xyz.jimh.complex/-complex/sech.html

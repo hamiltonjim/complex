@@ -20,6 +20,7 @@ import kotlin.math.sqrt
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import org.apache.commons.lang3.RandomUtils
 import org.junit.jupiter.api.Assertions.assertAll
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
@@ -30,6 +31,8 @@ import xyz.jimh.complex.ComplexAssertions.assertEqualTo
 import xyz.jimh.complex.ComplexAssertions.assertEquals
 import xyz.jimh.complex.ComplexAssertions.assertNotEqualTo
 import xyz.jimh.complex.ComplexAssertions.assertNotEquals
+import xyz.jimh.complex.ComplexTest.Random.randomComplex
+import xyz.jimh.complex.ComplexTest.Random.randomInt
 
 class ComplexTest {
 
@@ -853,6 +856,62 @@ class ComplexTest {
         )
     }
 
+    @Test
+    fun `test roots`() {
+        assertAll(
+            { assertEqualTo(listOf(
+                Complex(1, 0),
+                Complex(-1, 0)
+            ), Complex(1, 0).roots(2)) },
+            { assertEqualTo(listOf(
+                Complex(0, 1),
+                Complex(0, -1)
+            ), Complex(-1, 0).roots(2)) },
+            { assertEqualTo(
+                listOf(
+                    Complex(1, 0),
+                    Complex.fromPolar2(1.0, 2 * PI / 3),
+                    Complex.fromPolar2(1.0, 4 * PI / 3)
+                ),
+                Complex(1, 0).roots(3)
+            ) },
+        )
+    }
+
+    @Test
+    fun `test random roots`() {
+        repeat(100) {
+            val number = randomComplex(max = 1e100)
+            for (n in 2..10) {
+                val roots = number.roots(n)
+                for (ith in 0 until n) {
+                    val exp = roots[ith] pow n
+                    assertEqualTo(
+                        expected = number,
+                        actual = exp,
+                        epsilon = EPSILON * number.abs(),
+                        message = "$number's ${n}th root $ith ${roots[ith]}^$n is $exp"
+                    )
+                }
+            }
+        }
+
+        repeat(100) {
+            val number = randomComplex(max = 1e6)
+            val root = randomInt(2, 100)
+            val roots = number.roots(root)
+            for (ith in 0 until root) {
+                val exp = roots[ith] pow root
+                assertEqualTo(
+                    expected = number,
+                    actual = exp,
+                    epsilon = EPSILON * number.abs(),
+                    message = "$number's ${root}th root $ith ${roots[ith]}^$root is $exp"
+                )
+            }
+        }
+    }
+
     /**
      * Not really testing anything, main() is just some ad hoc tests; but
      * will confirm that the main runs and returns Unit.
@@ -860,5 +919,16 @@ class ComplexTest {
     @Test
     fun `completion test main`() {
         assertEquals(Unit, main())
+    }
+
+    object Random {
+        var random: RandomUtils = RandomUtils.insecure()
+
+        fun randomInt(min: Int = 0, max: Int = Int.MAX_VALUE): Int = random.randomInt(min, max)
+
+        fun randomDouble(min: Double = 0.0, max: Double = Double.MAX_VALUE): Double = random.randomDouble(min, max)
+
+        fun randomComplex(min: Double = 0.0, max: Double = Double.MAX_VALUE): Complex =
+            Complex(Random.randomDouble(min, max), Random.randomDouble(min, max))
     }
 }

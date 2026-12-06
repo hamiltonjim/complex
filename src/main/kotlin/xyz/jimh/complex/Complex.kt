@@ -269,12 +269,28 @@ data class Complex(val re: Double, val im: Double = 0.0) {
         if (im == 0.0)
             return re.sqrt()
 
-        val magnitude: Double = sqrt(re * re + im * im)
+        val magnitude: Double = abs()
         val imSign: Double = if (im > 0.0) 1.0 else -1.0
         return Complex(
             sqrt((magnitude + re) / 2.0),
             imSign * sqrt((magnitude - re) / 2.0)
         )
+    }
+
+    /**
+     * Returns all n roots of the receiver, where n is an integer. For example, if n == 2,
+     * returns both square roots; if n == 3, returns all three cube roots, etc.
+     */
+    fun roots(nth: Int): List<Complex> {
+        require(nth > 0) { "n must be positive" }
+        val angle: Double = arg() / nth
+        val magnitude: Double = abs()
+        return (0 until nth).map { idx ->
+            val angleStep: Double = 2.0 * PI / nth
+            val newAngle: Double = angle + idx * angleStep
+            val newMagnitude: Double = magnitude.pow(1.0 / nth)
+            Complex(newMagnitude * cos(newAngle), newMagnitude * sin(newAngle))
+        }
     }
 
     // operators for Complex op Number
@@ -609,11 +625,11 @@ data class Complex(val re: Double, val im: Double = 0.0) {
      * Note: will return false if either side is NaN; will return true if both
      * sides are infinite (there is only a single infinity on the complex plane).
      */
-    fun equalTo(other: Any?): Boolean {
+    fun equalTo(other: Any?, epsilon: Double = EPSILON): Boolean {
         return when {
             isNaN -> false     // a NaN is never equal to anything, including itself
-            other is Complex -> close(other)
-            isReal && other is Number -> re.close(other.toDouble())
+            other is Complex -> close(other, epsilon)
+            isReal && other is Number -> re.close(other.toDouble(), epsilon)
             else -> false   // this is not a pure real, or other is not Number
         }
     }

@@ -112,5 +112,13 @@ fun main() {
         e.printStackTrace()
     }
 
+    // roots
+    for (i in 1..10) {
+        val square = i * i
+        println("square roots of $square are ${Complex(square).roots(2)}")
+        println("cube roots of $square are ${Complex(square).roots(3)}")
+        println("fourth roots of $square are ${Complex(square).roots(4)}")
+    }
+
 }
 

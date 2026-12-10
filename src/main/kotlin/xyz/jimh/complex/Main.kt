@@ -99,9 +99,9 @@ fun main() {
     println((Complex.PI_C / 2.0).cos())
 
     val cmplex = Complex(-4, 4)
-    val (radius, theta) = cmplex.polar()
+    val (rho, theta) = cmplex.polar()
     print("cmplex = Complex(-4, 4): ")
-    println("$cmplex has radius $radius and angle $theta (or ${theta * 180 / PI}°)")
+    println("$cmplex has radius $rho and angle $theta (or ${theta * 180 / PI}°)")
 
     print("Complex.PI_C.toDouble(): ")
     println(Complex.PI_C.toDouble())

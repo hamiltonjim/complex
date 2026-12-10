@@ -120,5 +120,9 @@ fun main() {
         println("fourth roots of $square are ${Complex(square).roots(4)}")
     }
 
+    // polar
+    val oneJay = 1 + Complex.J
+    println("$oneJay == ${oneJay.polar()}")
+
 }
 

@@ -77,6 +77,10 @@ data class Complex(val re: Double, val im: Double = 0.0) {
          */
         fun fromPolar(): Complex = Complex(rho * cos(theta), rho * sin(theta))
 
+        override fun toString(): String {
+            return "($RHO $rho, $THETA $theta)"
+        }
+
         companion object {
             /**
              * Sample code to show in KDoc.
@@ -88,6 +92,9 @@ data class Complex(val re: Double, val im: Double = 0.0) {
                 println("$polar.fromPolar() == $complex") // 1 + j
                 return complex
             }
+
+            const val RHO = '\u03c1'
+            const val THETA = '\u03b8'
         }
     }
 
@@ -197,7 +204,7 @@ data class Complex(val re: Double, val im: Double = 0.0) {
      */
     fun toBigDecimal(): BigDecimal {
         if (isReal) return re.toBigDecimal()
-        throw ArithmeticException("Cannot convert Complex to BigDecimal; imaginary part is $im")
+        throw ArithmeticException("Cannot convert $this to BigDecimal; imaginary part is $im")
     }
 
     // Operator overloads

@@ -68,6 +68,11 @@ data class Complex(val re: Double, val im: Double = 0.0) {
 
     /**
      * Data class for polar coordinates ([rho], [theta])
+     *
+     * @constructor takes values [rho] for magnitude and [theta] for angle
+     * @property rho The magnitude of the complex number
+     * @property theta The angle of the complex number
+     * @author Jim Hamilton
      */
     data class Polar(val rho: Double, val theta: Double) {
         /**
@@ -332,8 +337,8 @@ data class Complex(val re: Double, val im: Double = 0.0) {
         // z = a + bj => Log(z) = Log(re^(jθ)) = ln(r) + jθ
         if (isZero) return INFINITY
 
-        val polar = polar()
-        return ln(polar.rho) + polar.theta.j()
+        (val rho, val theta) = polar()
+        return ln(rho) + theta.j()
     }
     /**
      * e<sup>this</sup> (inverse of [ln])
@@ -358,10 +363,10 @@ data class Complex(val re: Double, val im: Double = 0.0) {
      * optimization.
      */
     infix fun pow(exponent: Number): Complex {
-        val polar = this.polar()
+        (val rho, val theta) = this.polar()
         val realExponent = exponent.toDouble()
-        val realRealPart = polar.rho.pow(realExponent)
-        val exponentOfE = realExponent * polar.theta
+        val realRealPart = rho.pow(realExponent)
+        val exponentOfE = realExponent * theta
         val eToTheExponent = expJTheta(exponentOfE)
         return realRealPart * eToTheExponent
     }
@@ -808,8 +813,7 @@ operator fun Number.div(other: Complex): Complex = Complex(this) / other
  * @see closeF
  */
 fun Double.close(other: Double, epsilon: Double = Complex.EPSILON): Boolean {
-    if (other.isNaN()) return false     // NaNs are unordered, therefore never close to anything
-    return abs(other - this) < epsilon
+    return !other.isNaN() && abs(other - this) < epsilon     // NaNs are unordered, therefore never close to anything
 }
 
 /**
@@ -818,8 +822,7 @@ fun Double.close(other: Double, epsilon: Double = Complex.EPSILON): Boolean {
  * @see close
  */
 fun Float.closeF(other: Float, epsilon: Float = Complex.EPSILON_FLOAT): Boolean {
-    if (other.isNaN()) return false     // NaNs are unordered, therefore never close to anything
-    return abs(other - this) < epsilon
+    return !other.isNaN() && abs(other - this) < epsilon     // NaNs are unordered, therefore never close to anything
 }
 
 /**

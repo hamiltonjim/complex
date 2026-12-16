@@ -884,6 +884,7 @@ class ComplexTest {
             val number = randomComplex(max = 1e100)
             for (n in 2..10) {
                 val roots = number.roots(n)
+                assertEquals(n, roots.size)
                 for (ith in 0 until n) {
                     val exp = roots[ith] pow n
                     assertEqualTo(

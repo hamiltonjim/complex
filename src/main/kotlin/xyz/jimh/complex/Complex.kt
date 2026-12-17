@@ -838,7 +838,7 @@ fun Double.fmt(char: Char = NUL): String {
     val negative = this < 0.0
     val positive = abs(this)
     val intPart = (positive + Complex.EPSILON).toInt()
-    val fraction = positive - intPart
+    val fraction = (positive - intPart).round(13)
     val printFraction = !fraction.close(0.0)
 
     return buildString {
